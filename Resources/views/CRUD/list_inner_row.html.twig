@@ -1,0 +1,13 @@
+{% for field_description in admin.list.elements %}
+    {% if loop.last and app.request.isxmlhttprequest %}
+    {% else %}
+        <td class="sonata-ba-list-field" data-index="{{ loop.index }}" {% if loop.last %}data-sid="100000"
+            {% elseif loop.first %}data-sid="0"{% endif %}>
+            {% if max_position is defined %}
+                {{ object|render_list_element(field_description, max_position) }}
+            {% else %}
+                {{ object|render_list_element(field_description) }}
+            {% endif %}
+        </td>
+    {% endif %}
+{% endfor %}

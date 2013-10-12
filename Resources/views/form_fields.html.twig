@@ -1,0 +1,77 @@
+{#
+    Image form type
+#}
+{% extends 'SonataAdminBundle:CRUD:base_list_field.html.twig' %}
+
+{% block image_widget %}
+    {% spaceless %}
+        {% if path and not errors %}
+            {# Image already exists #}
+            <div class="field-image-container" data-prototype="{{ form_widget(form)|e }}">
+                <div class="image">
+                    {% if    path|lower|slice(path|length -3 , 3) == 'swf' %}
+                    <embed class="flash-banner" flashvars="link1={{ path }}" src="{{ path }}" allowscriptaccess="always"
+                           menu="false" loop="true" play="true" wmode="opaque" quality="best"
+                           type="application/x-shockwave-flash">
+                        {% else %}
+                            <img src="{{ path }}"
+                                 style="{{ img_style }}"{% if width %} width="{{ width }}"{% endif %}{% if height %}
+                                height={{ height }}{% endif %}/>
+                        {% endif %}
+                </div>
+
+                <a href="#delete" class="delete btn btn-danger">{{ 'Delete' | trans }}</a>
+
+                {# Create hidden field for set active path #}
+                <input type="hidden" name="{{ full_name }}" value="{{ path }}"/>
+            </div>
+        {% else %}
+            {# Image not found #}
+            {% if errors %}
+                <div class="help-block">
+                    {{ form_errors(form) }}
+                </div>
+            {% endif %}
+            {{ form_widget(form) }}
+        {% endif %}
+    {% endspaceless %}
+{% endblock %}
+
+{#
+    Attach form type
+#}
+{% block attach_widget %}
+    {% spaceless %}
+        {% if path and not errors %}
+            <div class="field-attach-container" data-prototype="{{ form_widget(form)|e }}">
+                <div class="attach">
+                    {{ path }} <a href="{{ path }}" target="_blank">download</a>
+                </div>
+
+                <a href="#delete" class="delete btn btn-danger">{{ 'Delete' | trans }}</a>
+
+                {# Create hidden field for set active path #}
+                <input type="hidden" name="{{ full_name }}" value="{{ path }}"/>
+            </div>
+        {% else %}
+            {# Attach not found #}
+            {{ form_widget(form) }}
+        {% endif %}
+    {% endspaceless %}
+{% endblock %}
+
+{% block video_widget %}
+    {% spaceless %}
+        {% if path and not errors %}
+            <video width="{{ player_width }}" height="{{ player_height }}" controls>
+                <source src="{{ path }}" type="video/{{ format }}">
+                Your browser does not support the video tag.
+            </video>
+        {% else %}
+            {# Video not found #}
+            {{ form_widget(form) }}
+        {% endif %}
+    {% endspaceless %}
+{% endblock %}
+
+

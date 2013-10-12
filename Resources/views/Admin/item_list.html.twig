@@ -1,0 +1,46 @@
+{#
+
+This file is part of the Sonata package.
+
+(c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
+
+For the full copyright and license information, please view the LICENSE
+file that was distributed with this source code.
+
+#}
+
+{% extends 'SonataBlockBundle:Block:block_base.html.twig' %}
+
+{% block block %}
+    {% for group in groups %}
+        <div class="page-header">
+            <h5>{{ group.label|trans() }}</h5>
+        </div>
+        <ul class="thumbnails muted">
+{% spaceless %}
+            {% for admin in group.items %}
+                {% if admin.hasroute('create') and admin.isGranted('CREATE') or admin.hasroute('list') and admin.isGranted('LIST') %}
+                    <li class="span2">
+                        <a class="thumbnail" href="{{ admin.generateUrl('list') }}">
+                            <span class="image">
+                            {% if admin.icon == '' %}
+                                {% set src = 'bundles/platform/icons/sections.png' %}
+                            {% elseif admin.icon|slice(0, 7) == 'bundles' %}
+                                {% set src = admin.icon %}
+                            {% else %}
+                                {% set src = 'bundles/platform/icons/' ~ admin.icon %}
+                            {% endif %}
+                              <img src="{{ asset(src) }}" alt="" width="50" height="50">
+                            </span>
+                            <span class="caption">
+                              {{ admin.label|trans() }}
+                            </span>
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+{% endspaceless %}
+        </ul>
+    {% endfor %}
+
+{% endblock %}

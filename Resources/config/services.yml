@@ -1,0 +1,29 @@
+
+parameters:
+#    axioma_admin.example.class: Axioma\AdminBundle\Example
+
+services:
+    axioma.form.type.forum.category:
+        class: Axioma\AdminBundle\Form\Type\ChoiceTree
+        tags:
+            - { name: form.type, alias: choice_tree }
+
+    axioma.form.type.forum.tree_validator:
+        class: Axioma\AdminBundle\Validator\Constraints\TreeValidator
+        tags:
+            - { name: validator.constraint_validator, alias: tree_validation }
+
+    axioma.form.type.attach:
+        class: Axioma\AdminBundle\Form\Type\AttachType
+        tags:
+            - { name: form.type, alias: attach }
+
+    audar_info.form.type.image:
+        class:  Axioma\AdminBundle\Form\Type\ImageType
+        tags:
+            - { name: form.type, alias: image }
+
+    audar_info.form.type.video:
+          class:  Axioma\AdminBundle\Form\Type\VideoType
+          tags:
+              - { name: form.type, alias: video }

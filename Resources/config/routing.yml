@@ -1,0 +1,21 @@
+admin_sort_settings:
+    pattern:  /admin/settings/sort/{module}
+    defaults: { _controller: AxiomaAdminBundle:Sorting:post, _method: "POST" }
+
+admin_sort_settings_get:
+    pattern:  /admin/settings/sort/get/{module}
+    defaults: { _controller: AxiomaAdminBundle:Sorting:get, _method: "GET" }
+
+admin_get_user:
+    pattern:  /admin/user/get/by/{fieldName}/{fieldValue}
+    defaults: { _controller: AxiomaAdminBundle:Admin:getUser, _method: "POST" }
+    options:
+      expose: true
+
+axioma_move_down:
+    pattern: /admin/move-down/{type}/{id}
+    defaults:  { _controller: AxiomaAdminBundle:Admin:down }
+
+axioma_move_up:
+    pattern: /admin/move-up/{type}/{id}
+    defaults:  { _controller: AxiomaAdminBundle:Admin:up }

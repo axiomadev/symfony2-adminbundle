@@ -1,0 +1,79 @@
+{% extends 'SonataAdminBundle::standard_layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {% stylesheets
+    "@PlatformBundle/Resources/public/css/forms.css" %}
+    <link rel="stylesheet" media="all" type="text/css" href="{{ asset_url }}"/>
+    {% endstylesheets %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {% if "listAction" in app.request.get('_controller') or (axioma.adminextend == true and tab_controller is defined) %}
+        <script>
+            var sortPath = "{{ path("admin_sort_settings", { module: admin.baseRouteName }) }}";
+            var GetSortPath = "{{ path("admin_sort_settings_get", { module: admin.baseRouteName }) }}";
+            var sortModule = "{{ admin.baseRouteName }}";
+
+        </script>
+    {% endif %}
+    {% javascripts
+    "@PlatformBundle/Resources/public/js/forms.js"
+    "@PlatformBundle/Resources/public/js/forms.js"
+    "@AxiomaAdminBundle/Resources/public/js/sonata_table/jquery.tablesorter.js"
+    "@AxiomaAdminBundle/Resources/public/js/sonata_table/jquery.tinysort.min.js"
+    %}
+    <script type="text/javascript" src="{{ asset_url }}"></script>
+    {% endjavascripts %}
+{% endblock %}
+
+{% block footer %}
+    {{ tinymce_init() }}
+    <script type="text/javascript">
+            (function ($) {
+                $(document).ready(function () {
+                    $('.field-image-container, .field-attach-container').formAttachType();
+                })
+            })(jQuery)
+    </script>
+    {% if "listAction" in app.request.get('_controller')  and  axioma.adminextend == true or (axioma.adminextend == true and tab_controller is defined) %}
+        <script src="{{  asset('/bundles/axiomaadmin/js/sonata.interactive.js') }}"></script>
+    {% endif %}
+{% endblock %}
+
+
+{% block sonata_admin_content %}
+    <p id="column_filter" style="display:none">{{ 'Скрытые столбцы'|trans }}: <span id="hidden_cols"></span></p>
+
+    {% if _preview is not empty %}
+        <div class="sonata-ba-preview">{{ _preview|raw }}</div>
+    {% endif %}
+
+    {% if _content is not empty %}
+        <div class="sonata-ba-content">{{ _content|raw }}</div>
+    {% endif %}
+
+    {% if _show is not empty %}
+        <div class="sonata-ba-show">{{ _show|raw }}</div>
+    {% endif %}
+
+    {% if _form is not empty %}
+        <div class="sonata-ba-form">{{ _form|raw }}</div>
+    {% endif %}
+
+    {% if _list_table is not empty or _list_filters is not empty %}
+
+
+            <div class="row-fluid">
+                <div class="sonata-ba-list span10">
+                    {{ _list_table|raw }}
+                </div>
+                <div class="sonata-ba-filter span2">
+                    {{ _list_filters|raw }}
+                </div>
+            </div>
+
+    {% endif %}
+
+{% endblock %}
