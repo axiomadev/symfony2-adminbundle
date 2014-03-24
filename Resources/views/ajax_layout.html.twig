@@ -1,20 +1,26 @@
-{% if app.request.get("forceStandard") == 1 and axioma.adminextend == true %}
+{% if app.request.get("forceStandard") == 1 and axioma.admin_extend_list == true %}
     {% include "AxiomaAdminBundle::custom_layout.html.twig" %}
 {% else %}
 {% block content %}
+    {% set _list_table   = block('list_table')|trim %}
+    {% set _list_filters = block('list_filters')|trim %}
+
     {% block preview %}{% endblock %}
     {% block form %}{% endblock %}
     {% block list %}{% endblock %}
     {% block show %}{% endblock %}
 
-    <div class="row-fluid">
-        <div class="sonata-ba-list span10">
-            {% block list_table %}{% endblock %}
+    {% if _list_table|length > 0 or _list_filters|length > 0 %}
+        <div class="row-fluid">
+            <div class="sonata-ba-list {% if _list_filters %}span10{% else %}span12{% endif %}">
+                {{ _list_table|raw }}
+            </div>
+            {% if _list_filters %}
+                <div class="sonata-ba-filter span2">
+                    {{ _list_filters|raw }}
+                </div>
+            {% endif %}
         </div>
-
-        <div class="sonata-ba-filter span2">
-            {% block list_filters %}{% endblock %}
-        </div>
-    </div>
+    {% endif %}
 {% endblock %}
 {% endif %}

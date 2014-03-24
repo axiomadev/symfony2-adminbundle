@@ -21,11 +21,16 @@ file that was distributed with this source code.
 
 {% block list_table %}
 
+    {{ sonata_block_render_event('sonata.admin.list.table.top', { 'admin': admin }) }}
+
+    {% block list_header %}{% endblock %}
+
     <div id="loader">
         {% set batchactions = admin.batchactions %}
         {% if admin.datagrid.results|length > 0 %}
             {% if admin.hasRoute('batch') %}
                 <form action="{{ admin.generateUrl('batch', {'filter': admin.filterParameters}) }}" method="POST" >
+                    <input type="hidden" name="_sonata_csrf_token" value="{{ csrf_token }}">
             {% endif %}
             <table id="sonata_list" class="table table-bordered table-striped">
                 {% block table_header %}
@@ -44,8 +49,8 @@ file that was distributed with this source code.
                                 {% set sortable = false %}
                                 {% if field_description.options.sortable is defined and field_description.options.sortable %}
                                     {% set sortable             = true %}
-                                    {% set current              = admin.datagrid.values._sort_by == field_description %}
                                     {% set sort_parameters      = admin.modelmanager.sortparameters(field_description, admin.datagrid) %}
+                                    {% set current              = admin.datagrid.values._sort_by == field_description or admin.datagrid.values._sort_by.fieldName == sort_parameters.filter._sort_by %}
                                     {% set sort_active_class    = current ? 'sonata-ba-list-field-order-active' : '' %}
                                     {% set sort_by              = current ? admin.datagrid.values._sort_order : field_description.options._sort_order %}
                                 {% endif %}
@@ -76,7 +81,7 @@ file that was distributed with this source code.
                                             {% if sortable %}</a>{% endif %}
                                         {% if not loop.last %}
 
-                                            {% if axioma.adminextend == true and tab_controller is not defined %}
+                                            {% if axioma.admin_extend_list == true and tab_controller is not defined %}
                                                 <br/><span class="l btn btn-mini"> < </span>&nbsp;
 
                                                 <span class="x  btn btn-mini" data-index="{{ loop.index }}"
@@ -115,7 +120,7 @@ file that was distributed with this source code.
                                 {% if not app.request.isXmlHttpRequest %}
                                     {% if admin.hasRoute('batch') and batchactions|length > 0 %}
                                         {% block batch %}
-                                            <script type="text/javascript">
+                                            <script>
                                                 {% block batch_javascript %}
                                                 jQuery(document).ready(function ($) {
                                                     $('#list_batch_checkbox').click(function () {
@@ -130,8 +135,7 @@ file that was distributed with this source code.
 
                                             {% block batch_actions %}
                                                 <label class="checkbox" for="{{ admin.uniqid }}_all_elements">
-                                                    <input type="checkbox" name="all_elements"
-                                                           id="{{ admin.uniqid }}_all_elements"/>
+                                                    <input type="checkbox" name="all_elements" id="{{ admin.uniqid }}_all_elements">
                                                     {{ 'all_elements'|trans({}, 'SonataAdminBundle') }}
                                                 </label>
 
@@ -141,25 +145,24 @@ file that was distributed with this source code.
                                                     {% endfor %}
                                                 </select>
                                             {% endblock %}
+
+                                            <input type="submit" class="btn btn-small btn-primary" value="{{ 'btn_batch'|trans({}, 'SonataAdminBundle') }}">
                                         {% endblock %}
 
-                                        <input type="submit" class="btn btn-small btn-primary"
-                                               value="{{ 'btn_batch'|trans({}, 'SonataAdminBundle') }}"/>
+
                                     {% endif %}
 
                                     <div class="pull-right">
                                         {% if admin.hasRoute('export') and admin.isGranted("EXPORT") and admin.getExportFormats()|length %}
                                             {{ "label_export_download"|trans({}, "SonataAdminBundle") }}
                                             {% for format in admin.getExportFormats() %}
-                                                <a
-                                                href="{{ admin.generateUrl('export', admin.modelmanager.paginationparameters(admin.datagrid, 0) + {'format' : format}) }}">{{ format }}</a>{% if not loop.last %},{% endif %}
+                                                <a href="{{ admin.generateUrl('export', admin.modelmanager.paginationparameters(admin.datagrid, 0) + {'format' : format}) }}">{{ format }}</a>{% if not loop.last %},{% endif %}
                                             {% endfor %}
 
                                             &nbsp;-&nbsp;
                                         {% endif %}
 
                                         {% block pager_results %}
-                                            {% include admin.getTemplate('pager_results') %}
                                             {% include admin.getTemplate('pager_results') %}
                                         {% endblock %}
                                     </div>
@@ -184,6 +187,11 @@ file that was distributed with this source code.
                 {{ 'no_result'|trans({}, 'SonataAdminBundle') }}
             </p>
         {% endif %}
+
+        {% block list_footer %}{% endblock %}
+
+        {{ sonata_block_render_event('sonata.admin.list.table.bottom', { 'admin': admin }) }}
+
     </div>
 {% endblock %}
 
@@ -197,6 +205,7 @@ file that was distributed with this source code.
 
         <form class="sonata-filter-form {{ admin.isChild and 1 == admin.datagrid.filters|length ? 'hide' : '' }}"
               action="{{ actionURL }}" method="GET">
+            {{ form_errors(form) }}
             <fieldset class="filter_legend">
                 <legend class="filter_legend {{ admin.datagrid.hasActiveFilters ? 'active' : 'inactive' }}">{{ 'label_filters'|trans({}, 'SonataAdminBundle') }}</legend>
 
@@ -204,29 +213,25 @@ file that was distributed with this source code.
                     <div>
                         {% for filter in admin.datagrid.filters %}
                             <div class="clearfix">
-                                <label for="{{ form.children[filter.formName].children['value'].vars.id }}">{{ admin.trans(filter.label) }}</label>
-                                {{ form_widget(form.children[filter.formName].children['type'], {'attr': {'class': 'span8 sonata-filter-option' }}
-                                ) }}
-                                {{ form_widget(form.children[filter.formName].children['value'], {'attr': {'class': 'span8' }}
-                                ) }}
+                                <label for="{{ form.children[filter.formName].children['value'].vars.id }}">{{ admin.trans(filter.label, {}, filter.translationDomain) }}</label>
+                                {{ form_widget(form.children[filter.formName].children['type'], {'attr':  form.children[filter.formName].children['type'].vars.attr|default({})|merge({'class': (form.children[filter.formName].children['type'].vars.attr.class|default('') ~ ' span8 sonata-filter-option')|trim})}) }}
+                                {{ form_widget(form.children[filter.formName].children['value'], {'attr': form.children[filter.formName].children['value'].vars.attr|default({})|merge({'class': (form.children[filter.formName].children['value'].vars.attr.class|default('') ~ ' span8')|trim})}) }}
                             </div>
                         {% endfor %}
                     </div>
 
-                    <input type="hidden" name="filter[_page]" id="filter__page" value="1"/>
+                    <input type="hidden" name="filter[_page]" id="filter__page" value="1">
 
                     {% set foo = form.children['_page'].setRendered() %}
                     {{ form_rest(form) }}
 
-                    <input type="submit" class="btn btn-primary"
-                           value="{{ 'btn_filter'|trans({}, 'SonataAdminBundle') }}"/>
+                    <input type="submit" class="btn btn-primary" value="{{ 'btn_filter'|trans({}, 'SonataAdminBundle') }}">
 
-                    <a class="btn"
-                       href="{{ admin.generateUrl('list', {filters: 'reset'}) }}">{{ 'link_reset_filter'|trans({}, 'SonataAdminBundle') }}</a>
+                    <a class="btn" href="{{ admin.generateUrl('list', {filters: 'reset'}) }}">{{ 'link_reset_filter'|trans({}, 'SonataAdminBundle') }}</a>
                 </div>
 
                 {% for paramKey, paramValue in admin.persistentParameters %}
-                    <input type="hidden" name="{{ paramKey }}" value="{{ paramValue }}"/>
+                    <input type="hidden" name="{{ paramKey }}" value="{{ paramValue }}">
                 {% endfor %}
             </fieldset>
         </form>

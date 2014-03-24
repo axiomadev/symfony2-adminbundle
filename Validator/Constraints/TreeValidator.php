@@ -12,7 +12,7 @@ class TreeValidator extends ConstraintValidator
 {
     public function validate($value, Constraint $constraint)
     {
-        if ($value->getId() === $value->getParent()->getId()) {
+        if ($value->getParent() && $value->getId() === $value->getParent()->getId()) {
             $this->context->addViolationAt('form', $constraint->message, array(), null);
         }
     }

@@ -49,7 +49,8 @@ class CRUDController extends BaseController
                 'action'   => 'list',
                 'form'     => $formView,
                 'datagrid' => $datagrid,
-                'max_position' => array('max_position' => $maxPosition)
+                'max_position' => array('max_position' => $maxPosition),
+                'csrf_token' => $this->getCsrfToken('sonata.batch'),
             ));
     }
 }

@@ -20,7 +20,7 @@
                         {% endif %}
                 </div>
 
-                <a href="#delete" class="delete btn btn-danger">{{ 'Delete' | trans }}</a>
+                <a href="#delete" class="delete btn btn-danger no-ajax">{{ 'Delete' | trans }}</a>
 
                 {# Create hidden field for set active path #}
                 <input type="hidden" name="{{ full_name }}" value="{{ path }}"/>
@@ -48,7 +48,7 @@
                     {{ path }} <a href="{{ path }}" target="_blank">download</a>
                 </div>
 
-                <a href="#delete" class="delete btn btn-danger">{{ 'Delete' | trans }}</a>
+                <a href="#delete" class="delete btn btn-danger no-ajax">{{ 'Delete' | trans }}</a>
 
                 {# Create hidden field for set active path #}
                 <input type="hidden" name="{{ full_name }}" value="{{ path }}"/>

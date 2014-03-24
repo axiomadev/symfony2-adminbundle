@@ -10,7 +10,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    {% if "listAction" in app.request.get('_controller') or (axioma.adminextend == true and tab_controller is defined) %}
+    {% if "listAction" in app.request.get('_controller') or (axioma.admin_extend_list == true and tab_controller is defined) %}
         <script>
             var sortPath = "{{ path("admin_sort_settings", { module: admin.baseRouteName }) }}";
             var GetSortPath = "{{ path("admin_sort_settings_get", { module: admin.baseRouteName }) }}";
@@ -37,7 +37,7 @@
                 })
             })(jQuery)
     </script>
-    {% if "listAction" in app.request.get('_controller')  and  axioma.adminextend == true or (axioma.adminextend == true and tab_controller is defined) %}
+    {% if "listAction" in app.request.get('_controller')  and  axioma.admin_extend_list == true or (axioma.admin_extend_list == true and tab_controller is defined) %}
         <script src="{{  asset('/bundles/axiomaadmin/js/sonata.interactive.js') }}"></script>
     {% endif %}
 {% endblock %}

@@ -24,7 +24,10 @@ file that was distributed with this source code.
 
 {% block show %}
     <div id="loader">
-    <div class="sonata-ba-view">
+     <div class="sonata-ba-view">
+
+        {{ sonata_block_render_event('sonata.admin.show.top', { 'admin': admin, 'object': object }) }}
+
         {% for name, view_group in admin.showgroups %}
             <table class="table table-bordered">
                 {% if name %}
@@ -44,6 +47,9 @@ file that was distributed with this source code.
                 {% endfor %}
             </table>
         {% endfor %}
+
+        {{ sonata_block_render_event('sonata.admin.show.bottom', { 'admin': admin, 'object': object }) }}
+
     </div>
    </div>
 {% endblock %}

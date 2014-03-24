@@ -69,7 +69,9 @@ Configuration
             dashboard:  AxiomaAdminBundle:Admin:dashboard.html.twig
             list_block: AxiomaAdminBundle:Admin:item_list.html.twig
 
-    Add     axioma_admin_extend: true to parameters.yml to enable new feautures
+    Add     axioma_admin_extend_tabs: true to parameters.yml to enable ajax tabs
+    Add     axioma_admin_extend_list: true to parameters.yml to enable custom list page
+
 
 
 Attach Model

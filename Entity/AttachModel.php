@@ -33,6 +33,7 @@ use Symfony\Component\Validator\Constraints\File;
  *          mimeTypes = {"image/png", "image/gif", ...},
  *          targetName = "banner", (name of your image field)
  *          required = true  (optional)
+ *          maxSize = 2000000 (bytes)
  *      )
  *
  *      4) In admin class ur field should looks like:

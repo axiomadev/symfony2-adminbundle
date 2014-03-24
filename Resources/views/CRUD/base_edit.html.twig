@@ -19,7 +19,7 @@
 {% endblock %}
 
 {% block side_menu %}
-    {%  if axioma.adminextend == false %}
+    {%  if axioma.admin_extend_tabs == false %}
     {{ knp_menu_render(admin.sidemenu(action), {'currentClass' : 'active'}, 'list') }}
     {% endif %}
 {% endblock %}
