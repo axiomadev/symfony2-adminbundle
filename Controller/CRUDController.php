@@ -38,7 +38,7 @@ class CRUDController extends BaseController
         // todo: better implementation ?
         // -------------------------
         $maxPosition = 0;
-        if(property_exists($this->admin->getModelManager()->getModelInstance($this->admin->getClass()), 'position'))
+        if(property_exists($this->admin->getClass(), 'position'))
         {
             $query = $this->admin->getModelManager()->createQuery($this->admin->getClass(), 'o');
             $maxPosition = $query->select('MAX(o.position)')->getQuery()->getSingleScalarResult();
