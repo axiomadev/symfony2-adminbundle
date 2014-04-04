@@ -18,14 +18,9 @@
 
         </script>
     {% endif %}
-    {% javascripts
-    "@PlatformBundle/Resources/public/js/forms.js"
-    "@PlatformBundle/Resources/public/js/forms.js"
-    "@AxiomaAdminBundle/Resources/public/js/sonata_table/jquery.tablesorter.js"
-    "@AxiomaAdminBundle/Resources/public/js/sonata_table/jquery.tinysort.min.js"
-    %}
-    <script type="text/javascript" src="{{ asset_url }}"></script>
-    {% endjavascripts %}
+    <script src="{{ asset('bundles/platform/js/forms.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('bundles/admin/js/sonata_table/jquery.tablesorter.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('bundles/admin/js/sonata_table/jquery.tinysort.min.js') }}" type="text/javascript"></script>
 {% endblock %}
 
 {% block footer %}
@@ -38,7 +33,7 @@
             })(jQuery)
     </script>
     {% if "listAction" in app.request.get('_controller')  and  axioma.admin_extend_list == true or (axioma.admin_extend_list == true and tab_controller is defined) %}
-        <script src="{{  asset('/bundles/axiomaadmin/js/sonata.interactive.js') }}"></script>
+        <script src="{{  asset('/bundles/admin/js/sonata.interactive.js') }}"></script>
     {% endif %}
 {% endblock %}
 
