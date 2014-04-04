@@ -35,7 +35,7 @@ Installation
     - Run composer install
 
     - Enable bundle in AppKernel.php:
-        "new Axioma\AxiomaAdminBundle\AxiomaAdminBundle(),"
+        "new Axioma\AdminBundle\AdminBundle(),"
 
     - Install new assets:
         php app/console assets:publish web --symlink
@@ -54,7 +54,7 @@ Configuration
         strict_variables: "%kernel.debug%"
         form:
             resources:
-                - 'AxiomaAdminBundle::form_fields.html.twig'
+                - 'AdminBundle::form_fields.html.twig'
         globals:
             axioma: %axioma%
 
@@ -62,12 +62,12 @@ Configuration
     assetic:
         debug:          %kernel.debug%
         use_controller: false
-        bundles:        [AxiomaAdminBundle]
+        bundles:        [AdminBundle]
 
     sonata_admin:
         templates:
-            dashboard:  AxiomaAdminBundle:Admin:dashboard.html.twig
-            list_block: AxiomaAdminBundle:Admin:item_list.html.twig
+            dashboard:  AdminBundle:Admin:dashboard.html.twig
+            list_block: AdminBundle:Admin:item_list.html.twig
 
     Add     axioma_admin_extend_tabs: true to parameters.yml to enable ajax tabs
     Add     axioma_admin_extend_list: true to parameters.yml to enable custom list page

@@ -5,23 +5,23 @@
 {% if admin.datagridValues._sort_order == 'ASC' %}
     {% if object.position > 1 %}
     <a href="{{ path('axioma_move_up', {'type': object.getClassName() | url_encode, 'id': object.id}) }}">
-        <img src="{{ asset('bundles/axiomaadmin/images/desc.png') }}" alt="{% trans %}Up{% endtrans %}" />
+        <img src="{{ asset('bundles/admin/images/desc.png') }}" alt="{% trans %}Up{% endtrans %}" />
     </a>
     {% endif %}
     {% if object.position < max_position %}
     <a href="{{ path('axioma_move_down', {'type': object.getClassName() | url_encode, 'id': object.id}) }}">
-        <img src="{{ asset('bundles/axiomaadmin/images/asc.png') }}" alt="{% trans %}Down{% endtrans %}" />
+        <img src="{{ asset('bundles/admin/images/asc.png') }}" alt="{% trans %}Down{% endtrans %}" />
     </a>
     {% endif %}
 {% else %}
     {% if object.position < max_position %}
         <a href="{{ path('axioma_move_down', {'type': object.getClassName() | url_encode, 'id': object.id}) }}">
-            <img src="{{ asset('bundles/axiomaadmin/images/desc.png') }}" alt="{% trans %}Down{% endtrans %}" />
+            <img src="{{ asset('bundles/admin/images/desc.png') }}" alt="{% trans %}Down{% endtrans %}" />
         </a>
     {% endif %}
     {% if object.position > 1 %}
         <a href="{{ path('axioma_move_up', {'type': object.getClassName() | url_encode, 'id': object.id}) }}">
-            <img src="{{ asset('bundles/axiomaadmin/images/asc.png') }}" alt="{% trans %}Up{% endtrans %}" />
+            <img src="{{ asset('bundles/admin/images/asc.png') }}" alt="{% trans %}Up{% endtrans %}" />
         </a>
     {% endif %}
 {% endif %}
