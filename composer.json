@@ -40,5 +40,5 @@
         "genemu/form-bundle": "2.2.*@dev"
     },
     "minimum-stability": "dev",
-    "target-dir": "Axioma/AxiomaAdminBundle"
+    "target-dir": "Axioma/AdminBundle"
 }
