@@ -2,10 +2,7 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    {% stylesheets
-    "@PlatformBundle/Resources/public/css/forms.css" %}
-    <link rel="stylesheet" media="all" type="text/css" href="{{ asset_url }}"/>
-    {% endstylesheets %}
+    <link rel="stylesheet" media="all" type="text/css" href="{{ asset('bundles/admin/css/forms.css') }}"/>
 {% endblock %}
 
 {% block javascripts %}
@@ -18,7 +15,7 @@
 
         </script>
     {% endif %}
-    <script src="{{ asset('bundles/platform/js/forms.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('bundles/admin/js/forms.js') }}" type="text/javascript"></script>
     <script src="{{ asset('bundles/admin/js/sonata_table/jquery.tablesorter.js') }}" type="text/javascript"></script>
     <script src="{{ asset('bundles/admin/js/sonata_table/jquery.tinysort.min.js') }}" type="text/javascript"></script>
 {% endblock %}

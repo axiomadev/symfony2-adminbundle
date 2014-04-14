@@ -1,0 +1,22 @@
+.controls.translatable-field {
+    padding: 5px 10px;
+}
+
+.controls.translatable-field>ul.nav{
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.controls.translatable-field>ul.nav li.error a{
+    color: #b94a48;
+}
+
+.controls.translatable-field>.tab-content{
+    padding: 15px 10px;
+    border:1px solid #ddd;
+    border-top: none;
+}
+
+.field-image-container a.delete{
+    margin-top: 10px;
+}
