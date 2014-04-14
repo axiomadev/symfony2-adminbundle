@@ -72,7 +72,10 @@ Configuration
     Add     axioma_admin_extend_tabs: true to parameters.yml to enable ajax tabs
     Add     axioma_admin_extend_list: true to parameters.yml to enable custom list page
 
-
+    Add to your routing.yml:
+        axioma_admin_bundle:
+            resource: "@AdminBundle/Resources/config/routing.yml"
+            prefix:   /
 
 Attach Model
 -------------
