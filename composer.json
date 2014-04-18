@@ -15,11 +15,11 @@
     },
     "require": {
         "php": ">=5.3.3",
-        "doctrine/orm": ">=2.2.3,<2.4-dev",
+        "doctrine/orm": ">=2.2.3,<2.5.x-dev",
         "doctrine/doctrine-bundle": "1.2.*",
         "twig/extensions": "1.0.*",
         "incenteev/composer-parameter-handler": "~2.0",
-	"sonata-project/admin-bundle": "2.2.*@dev",
+        "sonata-project/admin-bundle": "2.2.*@dev",
         "sonata-project/doctrine-orm-admin-bundle": "2.2.*@dev",
         "sonata-project/intl-bundle": "2.2.*@dev",
         "sonata-project/cache-bundle": "2.2.*@dev",
