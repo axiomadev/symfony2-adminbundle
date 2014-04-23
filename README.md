@@ -48,7 +48,12 @@ Configuration
     3. Configure sonata admin bundle to use new dashboard
     4. Enable new feautures
 
-    # Twig Configuration
+    # Add to parameters.yml:
+    axioma:
+        admin_extend_tabs: true to enable ajax tabs
+        admin_extend_list: true to enable custom list page
+
+    # Add to config.yml
     twig:
         debug:            "%kernel.debug%"
         strict_variables: "%kernel.debug%"
@@ -69,13 +74,42 @@ Configuration
             dashboard:  AdminBundle:Admin:dashboard.html.twig
             list_block: AdminBundle:Admin:item_list.html.twig
 
-    Add     axioma_admin_extend_tabs: true to parameters.yml to enable ajax tabs
-    Add     axioma_admin_extend_list: true to parameters.yml to enable custom list page
+    stfalcon_tinymce:
+       include_jquery: false
+       tinymce_jquery: true
+       selector: ".tinymce"
+       base_url: "/" # this parameter may be included if you need to override the assets_base_urls for your template engine (to override a CDN base url)
+       # Get current language from the parameters.ini
+       language: %locale%
+       # Custom buttons
+       tinymce_buttons:
+       theme: advanced
+       theme:
+           # Advanced theme with almost all enabled plugins
+           simple:
+                width: 668
+                height: 330
+                plugins:
+                    - "advlist autolink lists link image charmap print preview hr anchor pagebreak textcolor"
+                    - "searchreplace wordcount visualblocks visualchars code fullscreen"
+                    - "insertdatetime media nonbreaking save table contextmenu directionality emoticons template paste"
+                toolbar1: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image print preview media | forecolor backcolor | example textcolor"
+                image_advtab: true
+           # BBCode tag compatible theme (see http://www.bbcode.org/reference.php)
+           bbcode:
+                plugins: ["bbcode, code, link"]
+                menubar: false
+                toolbar1: "bold,italic,underline,undo,redo,link,unlink,removeformat,cleanup,code"
 
-    Add to your routing.yml:
+    # Add to your routing.yml:
         axioma_admin_bundle:
             resource: "@AdminBundle/Resources/config/routing.yml"
             prefix:   /
+
+    # Include bundles in AppKernel.php:
+        new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle()
+        new Genemu\Bundle\FormBundle\GenemuFormBundle(),
+        new FOS\JsRoutingBundle\FOSJsRoutingBundle(),
 
 Attach Model
 -------------
