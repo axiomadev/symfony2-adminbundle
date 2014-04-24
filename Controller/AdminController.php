@@ -5,14 +5,10 @@ use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use JMS\SecurityExtraBundle\Annotation\Secure;
 use AudarInfo\Entity\User;
 
 class AdminController extends Controller
 {
-    /**
-     * @Secure(roles="ROLE_SUPER_ADMIN")
-     */
     public function upAction($type, $id)
     {
         $em = $this->getDoctrine()->getManager();
@@ -30,9 +26,6 @@ class AdminController extends Controller
         return $this->redirect($this->getRequest()->headers->get('referer'));
     }
 
-    /**
-     * @Secure(roles="ROLE_SUPER_ADMIN")
-     */
     public function downAction($type, $id)
     {
         $em = $this->getDoctrine()->getManager();
@@ -50,9 +43,6 @@ class AdminController extends Controller
         return $this->redirect($this->getRequest()->headers->get('referer'));
     }
 
-    /**
-     * @Secure(roles="ROLE_SUPER_ADMIN")
-     */
     public function getUserAction($fieldName, $fieldValue)
     {
         $userRepository = $this->getDoctrine()->getRepository('AudarInfo:User');
