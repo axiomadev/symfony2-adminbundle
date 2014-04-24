@@ -27,3 +27,14 @@ services:
           class:  Axioma\AdminBundle\Form\Type\VideoType
           tags:
               - { name: form.type, alias: video }
+
+    validator.unique.translatable:
+        class: Axioma\AdminBundle\Validator\Constraints\TranslatableValidator
+        arguments: ["@service_container"]
+        tags:
+            - { name: validator.constraint_validator, alias:  validator.unique.axioma.translatable }
+
+    generate_slug_for_translations.subscriber:
+        class: Axioma\AdminBundle\EventListener\GenerateSlugForTranslations
+        tags:
+            - { name: doctrine.event_subscriber, connection: default }
