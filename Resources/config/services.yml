@@ -34,6 +34,11 @@ services:
         tags:
             - { name: validator.constraint_validator, alias:  validator.unique.axioma.translatable }
 
+    validator.attach.file:
+        class: Axioma\AdminBundle\Validator\Constraints\AttachFileValidator
+        tags:
+            - { name: validator.constraint_validator, alias: attach_file_validation }
+
     generate_slug_for_translations.subscriber:
         class: Axioma\AdminBundle\EventListener\GenerateSlugForTranslations
         tags:
