@@ -96,7 +96,7 @@ abstract class AttachModel
      */
     protected  function getRootWebPath()
     {
-        return realpath(__DIR__ . '/../../../../web');
+        return realpath(__DIR__ . '/../../../../../../web');
     }
 
     /**
