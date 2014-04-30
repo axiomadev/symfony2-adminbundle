@@ -188,25 +188,14 @@
                     marker.setVisible(false);
                     relocateMarkerByCoordinates($('input.latitude').val(), $('input.longitude').val());
                 }
-                else {
-                    $(this).parent().append("<span style='color: red;' class='right-format'>Неправильный формат</span>");
-                }
-
-
             });
 
             function relocateMarkerByCoordinates(lat, lon) {
-                marker.setIcon(({
-                    url: 'http://maps.gstatic.com/mapfiles/place_api/icons/geocode-71.png',
-                    size: new google.maps.Size(71, 71),
-                    origin: new google.maps.Point(0, 0),
-                    anchor: new google.maps.Point(17, 34),
-                    scaledSize: new google.maps.Size(35, 35)
-                }));
-
                 map.setCenter(new google.maps.LatLng(lat,lon));
                 marker.setPosition(new google.maps.LatLng(lat, lon));
                 marker.setVisible(true);
+
+                markersArray.push(marker);
             }
 
             function relocateMarker(marker, place, lat, lon) {
