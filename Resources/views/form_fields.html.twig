@@ -74,4 +74,159 @@
     {% endspaceless %}
 {% endblock %}
 
+{% block google_maps_widget %}
+    {% spaceless %}
+        <script src="https://maps.googleapis.com/maps/api/js?v=3.exp&sensor=false&libraries=places"></script>
+        <style>
+            #map label {
+                width: auto;
+                display: inline;
+            }
+
+            #map img {
+                max-width: none;
+            }  </style>
+        <script type="text/javascript">
+            function initialize() {
+                var latitude = 55.76;
+                var longitude = 37.64;
+                var latitudeContainer = $('input.latitude');
+                var longitudeContainer = $('input.longitude');
+                markersArray = [];
+
+                $(document).ready(function () {
+                    if (latitudeContainer.length) {
+                        if (latitudeContainer.val() != '') {
+                            latitude = latitudeContainer.val();
+                            longitude = longitudeContainer.val();
+                        }
+                    }
+                });
+
+                var mapOptions = {
+                    center: new google.maps.LatLng(latitude, longitude),
+                    zoom: 15,
+                    mapTypeId: google.maps.MapTypeId.ROADMAP
+                };
+                map = new google.maps.Map(document.getElementById('map'),
+                        mapOptions);
+
+                var options = {
+                    types: []
+                };
+
+                var autocomplete = new google.maps.places.Autocomplete($('.autocomplete')[0], options);
+
+                autocomplete.bindTo('bounds', map);
+
+                marker = new google.maps.Marker({
+                    map: map
+                });
+
+                if (latitudeContainer.length) {
+                    relocateMarker(marker, null, latitude, longitude);
+                }
+
+                google.maps.event.addListener(autocomplete, 'place_changed', function () {
+                    marker.setVisible(false);
+
+                    var place = autocomplete.getPlace();
+                    if (!place.geometry) {
+                        return;
+                    }
+
+                    if (place.geometry.viewport) {
+                        map.fitBounds(place.geometry.viewport);
+                    } else {
+                        map.setCenter(place.geometry.location);
+                    }
+
+                    relocateMarker(marker, place, '', '');
+                });
+
+                // add a click event handler to the map object
+                google.maps.event.addListener(map, "click", function(event)
+                {
+                    // place a marker
+                    placeMarker(event.latLng);
+
+                    // display the lat/lng in your form's lat/lng fields
+                    latitudeContainer.val(event.latLng.lat());
+                    longitudeContainer.val(event.latLng.lng());
+                });
+
+                function placeMarker(location) {
+                    // first remove all markers if there are any
+                    deleteOverlays();
+
+                    marker = new google.maps.Marker({
+                        position: location,
+                        map: map
+                    });
+
+                    // add marker in markers array
+                    markersArray.push(marker);
+
+                    //map.setCenter(location);
+                }
+
+                // Deletes all markers in the array by removing references to them
+                function deleteOverlays() {
+                    if (markersArray) {
+                        for (i in markersArray) {
+                            markersArray[i].setMap(null);
+                        }
+                        markersArray.length = 0;
+                    }
+                }
+            }
+
+            $('input.latitude,input.longitude').on('focusout',function() {
+                $('.right-format').remove();
+                var float= /^\s*(\+|-)?((\d+(\.\d+)?)|(\.\d+))\s*$/;
+                if (float.test($(this).val())) {
+                    marker.setVisible(false);
+                    relocateMarkerByCoordinates($('input.latitude').val(), $('input.longitude').val());
+                }
+                else {
+                    $(this).parent().append("<span style='color: red;' class='right-format'>Неправильный формат</span>");
+                }
+
+
+            });
+
+            function relocateMarkerByCoordinates(lat, lon) {
+                marker.setIcon(({
+                    url: 'http://maps.gstatic.com/mapfiles/place_api/icons/geocode-71.png',
+                    size: new google.maps.Size(71, 71),
+                    origin: new google.maps.Point(0, 0),
+                    anchor: new google.maps.Point(17, 34),
+                    scaledSize: new google.maps.Size(35, 35)
+                }));
+
+                map.setCenter(new google.maps.LatLng(lat,lon));
+                marker.setPosition(new google.maps.LatLng(lat, lon));
+                marker.setVisible(true);
+            }
+
+            function relocateMarker(marker, place, lat, lon) {
+                if (lat != '') {
+                    marker.setPosition(new google.maps.LatLng(lat, lon));
+                } else {
+                    marker.setPosition(place.geometry.location);
+                    marker.setVisible(true);
+                }
+                $('input.latitude').val(marker.getPosition().lat());
+                $('input.longitude').val(marker.getPosition().lng());
+                markersArray.push(marker);
+            }
+
+            google.maps.event.addDomListener(window, 'load', initialize);
+        </script>
+
+        <div class="controls sonata-ba-field sonata-ba-field-standard-natural">
+            <div id="map" style="width:{{ width }}px; height: {{ height }}px"></div>
+        </div>
+    {% endspaceless %}
+{% endblock %}
 
