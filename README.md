@@ -72,7 +72,7 @@ Configuration
     Add     axioma_admin_extend_tabs: true to parameters.yml to enable ajax tabs
     Add     axioma_admin_extend_list: true to parameters.yml to enable custom list page
 
-
+    Add     axioma.admin.enable_slug_translations: 0 to parameters.yml to disable i18n slug listener
 
 Attach Model
 -------------
@@ -81,5 +81,3 @@ Attach Model
 Form types
 -------------
     coming soon
-
-
