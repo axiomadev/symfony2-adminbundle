@@ -12,15 +12,30 @@ use Doctrine\Common\Util\Debug;
 class GenerateSlugForTranslations extends SluggableListener implements EventSubscriber
 {
     protected $slugSource;
+    protected $enableSlugTranslations;
+
+    /**
+     * Constructor
+     *
+     * @param bool $enableSlugTranslations
+     */
+    public function __construct($enableSlugTranslations = true)
+    {
+        $this->enableSlugTranslations = (bool)$enableSlugTranslations;
+    }
 
     /**
      * @return array
      */
     public function getSubscribedEvents()
     {
-        return array(
-            'onFlush'
-        );
+        $events = array();
+
+        if($this->enableSlugTranslations) {
+            array_push($events, 'onFlush');
+        }
+
+        return $events;
     }
 
     /**
