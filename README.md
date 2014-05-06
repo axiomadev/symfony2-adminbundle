@@ -49,6 +49,8 @@ Configuration
     4. Enable new feautures
 
     # Add to parameters.yml:
+    Add axioma.admin.enable_slug_translations: 0 to parameters.yml to disable i18n slug listener    
+    
     axioma:
         admin_extend_tabs: true to enable ajax tabs
         admin_extend_list: true to enable custom list page
@@ -166,5 +168,3 @@ Attach Model
 Form types
 -------------
     coming soon
-
-
