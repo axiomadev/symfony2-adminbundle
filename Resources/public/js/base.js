@@ -69,7 +69,7 @@ var Admin = {
 
                 jQuery(this)
                     .closest('td')
-                    .html(html)
+                    .replaceWith(html)
                 ;
 
                 Admin.setup_xeditable(document);

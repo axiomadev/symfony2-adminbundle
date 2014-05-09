@@ -9,11 +9,15 @@ file that was distributed with this source code.
 
 #}
 
+<td class="sonata-ba-list-field sonata-ba-list-field-{{ field_description.type }}"
+    {% if data_index is defined %}data-index="{{ data_index }}"{% endif %}
+        {% if data_sid is defined and data_sid is not null %}data-sid="{{ data_sid }}"{% endif %}
+    objectId="{{ admin.id(object) }}">
     {% if
-            field_description.options.identifier is defined
-        and field_description.options.route is defined
-        and admin.isGranted(field_description.options.route.name == 'show' ? 'VIEW' : field_description.options.route.name|upper, object)
-        and admin.hasRoute(field_description.options.route.name)
+    field_description.options.identifier is defined
+    and field_description.options.route is defined
+    and admin.isGranted(field_description.options.route.name == 'show' ? 'VIEW' : field_description.options.route.name|upper, object)
+    and admin.hasRoute(field_description.options.route.name)
     %}
         <a class="sonata-link-identifier" href="{{ admin.generateObjectUrl(field_description.options.route.name, object, field_description.options.route.parameters) }}">
             {%- block field %}{{ value }}{% endblock -%}
@@ -31,3 +35,4 @@ file that was distributed with this source code.
             {{ block('field') }}
         {% endif %}
     {% endif %}
+</td>
