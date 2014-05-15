@@ -82,6 +82,7 @@ abstract class AttachModel
      * Get web upload path
      *
      * @param null|string $uploadPath
+     *
      * @return string
      */
     public function getFullUploadPath($uploadPath = null)
@@ -94,7 +95,7 @@ abstract class AttachModel
      *
      * @return string
      */
-    protected  function getRootWebPath()
+    protected function getRootWebPath()
     {
         return realpath(__DIR__ . '/../../../../../../web');
     }
@@ -103,8 +104,9 @@ abstract class AttachModel
      * Upload file
      *
      * @param string|UploadedFile $file
-     * @param string $uploadPath
-     * @param string $fileName
+     * @param string              $uploadPath
+     * @param string              $fileName
+     *
      * @return bool|string
      */
     protected function uploadFile($file, $uploadPath = null, $fileName = null)
@@ -114,7 +116,7 @@ abstract class AttachModel
         }
 
         if (null === $fileName) {
-            if(null === $ext = $file->guessExtension()) {
+            if (null === $ext = $file->guessExtension()) {
                 $ext = $file->getExtension();
             }
 
@@ -140,6 +142,7 @@ abstract class AttachModel
      * Remove file
      *
      * @param string $file
+     *
      * @return null|bool
      */
     public function removeFile($file)
@@ -155,7 +158,7 @@ abstract class AttachModel
         }
 
         if (is_file($file)) {
-            return  @unlink($file);
+            return @unlink($file);
         }
 
         return null;

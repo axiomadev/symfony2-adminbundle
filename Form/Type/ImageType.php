@@ -21,6 +21,7 @@ class ImageType extends AbstractType
     {
         $resolver->setDefaults(array(
             'path' => null,
+            'file_path' => null,
             'max_width' => null,
             'max_height' => null,
             'min_width' => null,
@@ -44,7 +45,8 @@ class ImageType extends AbstractType
             'width' => $options['width'],
             'height' => $options['height'],
             'img_style' => $this->generateAttrStyle($options),
-            'path' => $options['path'] ?: $options['path'],
+            'path' => $options['path'] ?: '',
+            'file_path' => $options['file_path'] ?: '',
         ), $view->vars);
     }
 
