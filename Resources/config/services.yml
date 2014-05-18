@@ -17,12 +17,12 @@ services:
         tags:
             - { name: form.type, alias: attach }
 
-    audar_info.form.type.image:
+    axioma.form.type.image:
         class:  Axioma\AdminBundle\Form\Type\ImageType
         tags:
             - { name: form.type, alias: image }
 
-    audar_info.form.type.video:
+    axioma.form.type.video:
           class:  Axioma\AdminBundle\Form\Type\VideoType
           tags:
               - { name: form.type, alias: video }

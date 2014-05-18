@@ -7,7 +7,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 /**
  * Class SortingControllerTest
- * @package AudarInfo\PlatformBundle\Tests\Controller
+ * @package Axioma\AdminBundle\Tests\Controller
  */
 class SortingControllerTest extends WebTestCase
 {
