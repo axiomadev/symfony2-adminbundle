@@ -60,14 +60,11 @@ class TranslatableValidator extends ConstraintValidator
      */
     public function validate($entity, Constraint $constraint)
     {
-        if (!method_exists($entity,'getObjectVars')) {
-            return;
-        }
-
         //Define Annotation Reader
         $reader = new AnnotationReader();
+        $properties = $this->container->get('doctrine')->getManager()->getClassMetadata(get_class($entity))->getFieldNames();
 
-        foreach ($entity->getObjectVars() as $property => $value) {
+        foreach ($properties as $property) {
 
             //Read Fetch Annotations, get Source image field if exists
             foreach ($reader->getPropertyAnnotations(new ReflectionProperty(get_class($entity), $property)) as $annotation) {
