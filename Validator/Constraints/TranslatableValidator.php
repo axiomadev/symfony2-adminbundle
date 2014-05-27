@@ -64,6 +64,9 @@ class TranslatableValidator extends ConstraintValidator
         $reader = new AnnotationReader();
         $properties = $this->container->get('doctrine')->getManager()->getClassMetadata(get_class($entity))->getFieldNames();
 
+        $className = explode('\\',get_class($entity));
+        $className = end($className);
+
         foreach ($properties as $property) {
 
             //Read Fetch Annotations, get Source image field if exists
@@ -98,11 +101,16 @@ class TranslatableValidator extends ConstraintValidator
         // If got errors add message
         if ($this->error > 0) {
             foreach (($this->errorField) as $value) {
+                $toTrans = 'admin.'.lcfirst($className).'.'.$value['field'];
+                $transFieldName = $this->container->get('translator')->trans($toTrans);
+
                 $this->context->addViolationAt(
                     $value['field'],
                     $constraint->notNullMessage,
-                    array('{{ field }}' => $value['field'],
-                        '{{ locale }}' => $value['locale'])
+                    array(
+                        '{{ transFieldName }}' => $transFieldName,
+                        '{{ locale }}' => $value['locale']
+                    )
                 );
             }
         }
