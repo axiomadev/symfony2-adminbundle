@@ -6,9 +6,10 @@ use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
+
 /**
  * Class SortingController
- * @package AudarInfo\PlatformBundle\Controller
+ * @package Axioma\AdminBundle\Controller
  */
 class SortingController extends Controller
 {

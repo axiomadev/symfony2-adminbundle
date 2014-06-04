@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints\File;
  *
  *       use Axioma\AdminBundle\Entity\AttachModel;
  *       use Symfony\Component\HttpFoundation\File\UploadedFile;
- *       use AudarInfo\Validator\Constraints as Validator;
+ *       use Axioma\AdminBundle\Validator\Constraints as Validator;
  *
  *      2) Extend ur class:
  *
@@ -25,7 +25,7 @@ use Symfony\Component\Validator\Constraints\File;
  *          - getUploadPath
  *          - uploadMyFile
  *          - preRemove
- *      (Example u can get in AudarInfo\Entity\Banner)
+ *      (Example u can get in http://lab.axioma.lv/axioma/audarinfo/blob/dev/src/AudarInfo/Entity/Banner.php)
  *
  *      3.1) OPTIONAL. Add validation:
  *

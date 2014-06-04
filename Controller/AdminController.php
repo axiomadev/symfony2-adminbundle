@@ -2,10 +2,6 @@
 namespace Axioma\AdminBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use AudarInfo\Entity\User;
 
 class AdminController extends Controller
 {
@@ -41,36 +37,5 @@ class AdminController extends Controller
         }
 
         return $this->redirect($this->getRequest()->headers->get('referer'));
-    }
-
-    public function getUserAction($fieldName, $fieldValue)
-    {
-        $userRepository = $this->getDoctrine()->getRepository('AudarInfo:User');
-
-        $fieldName = ucfirst($fieldName);
-        $method = 'findOneBy'.$fieldName;
-
-        /**
-         * @var $user User
-         */
-        $user = $userRepository->{$method}($fieldValue);
-
-        if ($user) {
-            $response = array(
-                'id' => $user->getId(),
-                'email' => $user->getEmail(),
-                'inn' => $user->getInn(),
-                'kpp' => $user->getKpp(),
-                'login' => $user->getUsername(),
-                'company_title' => $user->getCompanyTitle(),
-                'manager' => $user->getManager(),
-                'user_from' => $user->getUserFrom(),
-            );
-        }
-        else {
-            $response = array();
-        }
-
-        return new JsonResponse($response);
     }
 }
