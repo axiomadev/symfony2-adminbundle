@@ -73,6 +73,8 @@ Configuration
 
     sonata_admin:
         templates:
+            layout:     SonataAdminBundle::custom_layout.html.twig
+            ajax:       SonataAdminBundle::ajax_layout.html.twig
             dashboard:  AdminBundle:Admin:dashboard.html.twig
             list_block: AdminBundle:Admin:item_list.html.twig
 
