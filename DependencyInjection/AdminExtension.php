@@ -22,7 +22,17 @@ class AdminExtension extends Extension
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
 
-        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
+        $parameters = [
+            'axioma.admin.enable_slug_translations' => 'enable_slug_translations'
+        ];
+
+        foreach ($parameters as $key => $value) {
+            if (array_key_exists($value, $config)) {
+                $container->setParameter($key, $config[$value]);
+            }
+        }
+
+        $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yml');
     }
 }

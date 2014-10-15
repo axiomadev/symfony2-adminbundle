@@ -6,23 +6,22 @@ The Bundle extends Sonata Admin Bundle and adds some new functions
 Features
 -------------
 
-    - Adds Admin Dashboard with icons
     - Adds Attach form type
     - Adds Image form type
     - Adds Video form type
     - Adds Tree (nested set) choice form type
-    - Adds Sortable behaviour in admin list
     - Adds AttachModel for File Attaching to entity
+    - Adds Sortable behaviour in admin list
+
+### old
+    - Adds Admin Dashboard with icons
     - Adds Custom tabs behaviour in edit/create mode (WIP)
-    - Adds Sortable column list in admin list
 
 Installation
 -------------
     1. Download AxiomaAdminBundle using composer
     2. Enable the Bundle
     3. Install assets
-
-
 
     - Add line to the block "require":
         "axioma/admin-bundle": "dev-master"
@@ -49,11 +48,12 @@ Configuration
     4. Enable new feautures
 
     # Add to parameters.yml:
-    Add axioma.admin.enable_slug_translations: 0 to parameters.yml to disable i18n slug listener    
-    
-    axioma:
-        admin_extend_tabs: true to enable ajax tabs
-        admin_extend_list: true to enable custom list page
+    Add axioma.admin.enable_slug_translations: 0 to parameters.yml to disable i18n slug listener
+    # or add this in config.yml
+```yml
+    axioma_admin:
+        enable_slug_translations: 0
+```
 
     # Add to config.yml
     twig:
@@ -62,9 +62,6 @@ Configuration
         form:
             resources:
                 - 'AdminBundle::form_fields.html.twig'
-        globals:
-            axioma: %axioma%
-
 
     assetic:
         debug:          %kernel.debug%
@@ -74,9 +71,6 @@ Configuration
     sonata_admin:
         templates:
             layout:     SonataAdminBundle::custom_layout.html.twig
-            ajax:       SonataAdminBundle::ajax_layout.html.twig
-            dashboard:  AdminBundle:Admin:dashboard.html.twig
-            list_block: AdminBundle:Admin:item_list.html.twig
 
     stfalcon_tinymce:
        include_jquery: false
@@ -111,9 +105,18 @@ Configuration
             prefix:   /
 
     # Include bundles in AppKernel.php:
+        new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
         new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle()
         new Genemu\Bundle\FormBundle\GenemuFormBundle(),
-        new FOS\JsRoutingBundle\FOSJsRoutingBundle(),
+        new Sonata\CoreBundle\SonataCoreBundle(),
+        new Sonata\BlockBundle\SonataBlockBundle(),
+        new Knp\Bundle\MenuBundle\KnpMenuBundle(),
+        new Sonata\EasyExtendsBundle\SonataEasyExtendsBundle(),
+        new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
+        new Sonata\AdminBundle\SonataAdminBundle(),
+        new FOS\UserBundle\FOSUserBundle(), # if you use FOSUserBundle
+        new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'), # if you use FOSUserBundle
+        new Axioma\AdminBundle\AdminBundle(),
 
 
 a2lix validation and sluggable
@@ -170,3 +173,124 @@ Attach Model
 Form types
 -------------
     coming soon
+
+Sortable behavior in list
+-------------
+
+To enable sortable behaviour in list you need to complete these steps:
+
+#### 1. Enable StofDoctrineExtensionsBundle in AppKernel.php
+
+```php
+new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
+```
+
+#### 2. Enable sortable behavior in config.yml
+
+```yml
+stof_doctrine_extensions:
+    orm:
+        default:
+            sortable: true
+```
+#### 3. Add a position field in required entity
+
+```php
+.........
+use Gedmo\Mapping\Annotation as Gedmo;
+.........
+/**
+ * @Gedmo\SortablePosition
+ * @ORM\Column(name="position", type="integer")
+ */
+private $position;
+.........
+/**
+ * Set position
+ *
+ * @param integer $position
+ *
+ * @return $this
+ */
+public function setPosition($position)
+{
+    $this->position = $position;
+
+    return $this;
+}
+
+/**
+ * Get position
+ *
+ * @return integer
+ */
+public function getPosition()
+{
+    return $this->position;
+}
+```
+
+#### 4. Make database schema update
+
+```php
+php app/console doctrine:schema:update --force
+```
+
+#### 5. In your Admin class you need to add public variable and in the configureListFields method add variable assigning and a custom action
+
+```php
+.........
+public $lastPosition = 0;
+.........
+protected function configureListFields(ListMapper $listMapper)
+{
+    $admin = $this->getRoot();
+    $query = $admin->getModelManager()->createQuery($admin->getClass(), 'o');
+    $this->lastPosition = $query->select('MAX(o.position)')->getQuery()->getSingleScalarResult();
+.........
+    $listMapper->add(
+                '_action',
+                'actions',
+                [
+                    'actions' => [
+                        'edit'   => [],
+                        'delete' => [],
+                        'move' => array('template' => 'AdminBundle::sortable.html.twig'),
+                    ]
+                ]
+            );
+```
+
+#### 6. In you Admin class you need to add new route for this action
+
+```php
+.........
+use Sonata\AdminBundle\Route\RouteCollection;
+.........
+protected function configureRoutes(RouteCollection $collection)
+{
+    $collection->add('move', $this->getRouterIdParameter() . '/move/{position}');
+}
+```
+
+#### 7. In your Admin class you need to define the sort by field to be position
+
+```php
+protected $datagridValues = array(
+     '_page' => 1,
+     '_sort_order' => 'ASC',
+     '_sort_by' => 'position',
+ );
+```
+
+#### 8. Set third argument in service configuration to AdminBundle:SortableAdmin
+
+```yml
+    axioma.admin.pages:
+        class: %axioma.page.class.admin%
+        arguments: [ null, %axioma.page.class.entity%, AdminBundle:SortableAdmin ]
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
+```
+
+And now you are done!

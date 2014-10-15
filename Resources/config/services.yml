@@ -1,6 +1,3 @@
-parameters:
-    axioma.admin.enable_slug_translations: 1
-
 services:
     axioma.form.type.forum.category:
         class: Axioma\AdminBundle\Form\Type\ChoiceTree

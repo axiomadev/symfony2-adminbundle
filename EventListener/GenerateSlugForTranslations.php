@@ -21,7 +21,7 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
      */
     public function __construct($enableSlugTranslations = true)
     {
-        $this->enableSlugTranslations = (bool)$enableSlugTranslations;
+        $this->enableSlugTranslations = (bool) $enableSlugTranslations;
     }
 
     /**
@@ -29,9 +29,9 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
      */
     public function getSubscribedEvents()
     {
-        $events = array();
+        $events = [];
 
-        if($this->enableSlugTranslations) {
+        if ($this->enableSlugTranslations) {
             array_push($events, 'onFlush');
         }
 
@@ -100,8 +100,8 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
      * Recompute Single entity Change Set
      *
      * @param ObjectManager $om
-     * @param $entity
-     * @param UnitOfWork $uow
+     * @param               $entity
+     * @param UnitOfWork    $uow
      */
     protected function updateFiled(ObjectManager $om, $entity, UnitOfWork $uow)
     {
@@ -113,16 +113,20 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
      * Check if slug is null, and generate slug
      *
      *
-     * @param $entity
-     * @param $object
+     * @param               $entity
+     * @param               $object
      * @param ObjectManager $om
-     * @param UnitOfWork $uow
+     * @param UnitOfWork    $uow
      */
     public function generateTranslatableSlug($entity, $object, ObjectManager $om, UnitOfWork $uow)
     {
         if ($entity->getField() == 'slug') {
             if ($entity->getContent() == null) {
-                $entity->setContent($this->transliteration($this->getTitleForSlug($object->getTranslations(), $entity->getLocale(), $this->slugField)));
+                $entity->setContent(
+                    $this->transliteration(
+                        $this->getTitleForSlug($object->getTranslations(), $entity->getLocale(), $this->slugField)
+                    )
+                );
 
             } else {
                 $entity->setContent($this->transliteration($entity->getContent()));
@@ -137,6 +141,7 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
      * @param $translations
      * @param $locale
      * @param $slugField
+     *
      * @return string
      */
     public static function getTitleForSlug($translations, $locale, $slugField)
@@ -154,34 +159,91 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
      * Transliteration rules, convert russian symbols to en
      *
      * @param $slugFieldContent
+     *
      * @return string
      */
     public static function transliteration($slugFieldContent)
     {
 
-        $slugFieldContent = mb_convert_encoding((string)$slugFieldContent, 'UTF-8', mb_list_encodings());
+        $slugFieldContent = mb_convert_encoding((string) $slugFieldContent, 'UTF-8', mb_list_encodings());
 
-        $options = array(
-            'delimiter' => '-',
-            'limit' => null,
-            'lowercase' => true,
-            'replacements' => array(),
+        $options = [
+            'delimiter'     => '-',
+            'limit'         => null,
+            'lowercase'     => true,
+            'replacements'  => [],
             'transliterate' => false,
-        );
+        ];
 
-        $char_map = array(
+        $char_map = [
             // Russian
-            'А' => 'A', 'Б' => 'B', 'В' => 'V', 'Г' => 'G', 'Д' => 'D', 'Е' => 'E', 'Ё' => 'E', 'Ж' => 'Zh',
-            'З' => 'Z', 'И' => 'I', 'Й' => 'Y', 'К' => 'K', 'Л' => 'L', 'М' => 'M', 'Н' => 'N', 'О' => 'O',
-            'П' => 'P', 'Р' => 'R', 'С' => 'S', 'Т' => 'T', 'У' => 'U', 'Ф' => 'F', 'Х' => 'H', 'Ц' => 'C',
-            'Ч' => 'Ch', 'Ш' => 'Sh', 'Щ' => 'Sh', 'Ъ' => '', 'Ы' => 'Y', 'Ь' => '', 'Э' => 'E', 'Ю' => 'Yu',
+            'А' => 'A',
+            'Б' => 'B',
+            'В' => 'V',
+            'Г' => 'G',
+            'Д' => 'D',
+            'Е' => 'E',
+            'Ё' => 'E',
+            'Ж' => 'Zh',
+            'З' => 'Z',
+            'И' => 'I',
+            'Й' => 'Y',
+            'К' => 'K',
+            'Л' => 'L',
+            'М' => 'M',
+            'Н' => 'N',
+            'О' => 'O',
+            'П' => 'P',
+            'Р' => 'R',
+            'С' => 'S',
+            'Т' => 'T',
+            'У' => 'U',
+            'Ф' => 'F',
+            'Х' => 'H',
+            'Ц' => 'C',
+            'Ч' => 'Ch',
+            'Ш' => 'Sh',
+            'Щ' => 'Sh',
+            'Ъ' => '',
+            'Ы' => 'Y',
+            'Ь' => '',
+            'Э' => 'E',
+            'Ю' => 'Yu',
             'Я' => 'Ya',
-            'а' => 'a', 'б' => 'b', 'в' => 'v', 'г' => 'g', 'д' => 'd', 'е' => 'e', 'ё' => 'e', 'ж' => 'zh',
-            'з' => 'z', 'и' => 'i', 'й' => 'y', 'к' => 'k', 'л' => 'l', 'м' => 'm', 'н' => 'n', 'о' => 'o',
-            'п' => 'p', 'р' => 'r', 'с' => 's', 'т' => 't', 'у' => 'u', 'ф' => 'f', 'х' => 'h', 'ц' => 'c',
-            'ч' => 'ch', 'ш' => 'sh', 'щ' => 'sh', 'ъ' => '', 'ы' => 'y', 'ь' => '', 'э' => 'e', 'ю' => 'yu',
+            'а' => 'a',
+            'б' => 'b',
+            'в' => 'v',
+            'г' => 'g',
+            'д' => 'd',
+            'е' => 'e',
+            'ё' => 'e',
+            'ж' => 'zh',
+            'з' => 'z',
+            'и' => 'i',
+            'й' => 'y',
+            'к' => 'k',
+            'л' => 'l',
+            'м' => 'm',
+            'н' => 'n',
+            'о' => 'o',
+            'п' => 'p',
+            'р' => 'r',
+            'с' => 's',
+            'т' => 't',
+            'у' => 'u',
+            'ф' => 'f',
+            'х' => 'h',
+            'ц' => 'c',
+            'ч' => 'ch',
+            'ш' => 'sh',
+            'щ' => 'sh',
+            'ъ' => '',
+            'ы' => 'y',
+            'ь' => '',
+            'э' => 'e',
+            'ю' => 'yu',
             'я' => 'ya'
-        );
+        ];
 
         // Transliterate characters to ASCII
         $slugFieldContent = str_replace(array_keys($char_map), $char_map, $slugFieldContent);
