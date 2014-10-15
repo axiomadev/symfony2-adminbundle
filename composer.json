@@ -8,6 +8,10 @@
         {
             "name": "Vladislav Krupenkin",
             "email": "krupenkins@gmail.com"
+        },
+        {
+            "name": "Valentin Karnauhov",
+            "email": "v.karnauhov@axioma.lv"
         }
     ],
     "autoload": {
@@ -39,6 +43,6 @@
         "stfalcon/tinymce-bundle": "0.3.*@dev",
         "genemu/form-bundle": "2.2.*@dev"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "target-dir": "Axioma/AdminBundle"
 }
