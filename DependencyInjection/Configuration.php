@@ -21,7 +21,7 @@ class Configuration implements ConfigurationInterface
         $treeBuilder->root('axioma_admin')
             ->children()
             ->booleanNode('enable_slug_translations')
-            ->defaultTrue()
+            ->defaultFalse()
             ->end();
 
         return $treeBuilder;

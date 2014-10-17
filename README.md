@@ -48,11 +48,11 @@ Configuration
     4. Enable new feautures
 
     # Add to parameters.yml:
-    Add axioma.admin.enable_slug_translations: 0 to parameters.yml to disable i18n slug listener
+    Add axioma.admin.enable_slug_translations: 1 to parameters.yml to enable i18n slug listener
     # or add this in config.yml
 ```yml
     axioma_admin:
-        enable_slug_translations: 0
+        enable_slug_translations: true
 ```
 
     # Add to config.yml
@@ -294,3 +294,20 @@ protected $datagridValues = array(
 ```
 
 And now you are done!
+
+### Remember me
+
+To use this feature you need to add these lines in security.yml to your admin firewall settings:
+
+```yml
+security:
+.........
+    firewalls:
+.........
+        admin:
+            remember_me:
+                key:      "%secret%"
+                lifetime: 31536000 # 365 days in seconds
+                path:     /
+                domain:   ~ # Defaults to the current domain from $_SERVER
+```
