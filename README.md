@@ -34,7 +34,7 @@ Installation
     - Run composer install
 
     - Enable bundle in AppKernel.php:
-        "new Axioma\AdminBundle\AdminBundle(),"
+        "new Axioma\AdminBundle\AxiomaAdminBundle(),"
 
     - Install new assets:
         php app/console assets:publish web --symlink
@@ -61,12 +61,12 @@ Configuration
         strict_variables: "%kernel.debug%"
         form:
             resources:
-                - 'AdminBundle::form_fields.html.twig'
+                - 'AxiomaAdminBundle::form_fields.html.twig'
 
     assetic:
         debug:          %kernel.debug%
         use_controller: false
-        bundles:        [AdminBundle]
+        bundles:        [AxiomaAdminBundle]
 
     sonata_admin:
         templates:
@@ -101,7 +101,7 @@ Configuration
 
     # Add to your routing.yml:
         axioma_admin_bundle:
-            resource: "@AdminBundle/Resources/config/routing.yml"
+            resource: "@AxiomaAdminBundle/Resources/config/routing.yml"
             prefix:   /
 
     # Include bundles in AppKernel.php:
@@ -116,7 +116,7 @@ Configuration
         new Sonata\AdminBundle\SonataAdminBundle(),
         new FOS\UserBundle\FOSUserBundle(), # if you use FOSUserBundle
         new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'), # if you use FOSUserBundle
-        new Axioma\AdminBundle\AdminBundle(),
+        new Axioma\AdminBundle\AxiomaAdminBundle(),
 
 
 a2lix validation and sluggable
@@ -255,7 +255,7 @@ protected function configureListFields(ListMapper $listMapper)
                     'actions' => [
                         'edit'   => [],
                         'delete' => [],
-                        'move' => array('template' => 'AdminBundle::sortable.html.twig'),
+                        'move' => array('template' => 'AxiomaAdminBundle::sortable.html.twig'),
                     ]
                 ]
             );
@@ -283,12 +283,12 @@ protected $datagridValues = array(
  );
 ```
 
-#### 8. Set third argument in service configuration to AdminBundle:SortableAdmin
+#### 8. Set third argument in service configuration to AxiomaAdminBundle:SortableAdmin
 
 ```yml
     axioma.admin.pages:
         class: %axioma.page.class.admin%
-        arguments: [ null, %axioma.page.class.entity%, AdminBundle:SortableAdmin ]
+        arguments: [ null, %axioma.page.class.entity%, AxiomaAdminBundle:SortableAdmin ]
         tags:
             - { name: sonata.admin, manager_type: orm, group: %axioma.page.admin.group%, label: %axioma.page.admin.label% }
 ```

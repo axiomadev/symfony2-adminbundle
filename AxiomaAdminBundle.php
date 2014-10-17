@@ -4,9 +4,10 @@ namespace Axioma\AdminBundle;
 
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-class AdminBundle extends Bundle
+class AxiomaAdminBundle extends Bundle
 {
-    public function getParent(){
+    public function getParent()
+    {
         return "SonataAdminBundle";
     }
 }
