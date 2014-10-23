@@ -47,12 +47,12 @@ class TranslatableValidator extends ConstraintValidator
     /**
      * @var array Error Fileds, locales
      */
-    protected $errorField = array();
+    protected $errorField = [];
 
     public function __construct(ContainerInterface $container)
     {
         $this->container = $container;
-        $this->error = (int)0;
+        $this->error = (int) 0;
     }
 
     /**
@@ -62,21 +62,25 @@ class TranslatableValidator extends ConstraintValidator
     {
         //Define Annotation Reader
         $reader = new AnnotationReader();
-        $properties = $this->container->get('doctrine')->getManager()->getClassMetadata(get_class($entity))->getFieldNames();
+        $properties = $this->container->get('doctrine')->getManager()->getClassMetadata(
+            get_class($entity)
+        )->getFieldNames();
 
-        $className = explode('\\',get_class($entity));
+        $className = explode('\\', get_class($entity));
         $className = end($className);
 
         foreach ($properties as $property) {
 
             //Read Fetch Annotations, get Source image field if exists
-            foreach ($reader->getPropertyAnnotations(new ReflectionProperty(get_class($entity), $property)) as $annotation) {
+            foreach ($reader->getPropertyAnnotations(
+                new ReflectionProperty(get_class($entity), $property)
+            ) as $annotation) {
                 if ($annotation instanceof TranslatableFieldAnnotation) {
                     if ($annotation->notNull) {
                         foreach ($entity->getTranslations() as $translations) {
                             if ($translations->getField() === $property && $translations->getContent() == null) {
                                 $this->error++;
-                                $this->errorField[] = array('locale' => $translations->getLocale(), 'field' => $property);
+                                $this->errorField[] = ['locale' => $translations->getLocale(), 'field' => $property];
                             }
                         }
                     }
@@ -101,16 +105,16 @@ class TranslatableValidator extends ConstraintValidator
         // If got errors add message
         if ($this->error > 0) {
             foreach (($this->errorField) as $value) {
-                $toTrans = 'admin.'.lcfirst($className).'.'.$value['field'];
+                $toTrans = 'admin.' . lcfirst($className) . '.' . $value['field'];
                 $transFieldName = $this->container->get('translator')->trans($toTrans);
 
                 $this->context->addViolationAt(
                     $value['field'],
                     $constraint->notNullMessage,
-                    array(
-                        '{{ transFieldName }}' => $transFieldName,
-                        '{{ locale }}' => $value['locale']
-                    )
+                    [
+                        '%transFieldName%' => $transFieldName,
+                        '%locale%'         => $value['locale']
+                    ]
                 );
             }
         }
@@ -136,13 +140,21 @@ class TranslatableValidator extends ConstraintValidator
         foreach ($slug as $locale => $content) {
             $entityRepository = $this->container->get('doctrine')->getManager()->getRepository(get_class($entity));
             if ($content === null) {
-                $slugContent = GenerateSlugForTranslations::transliteration(GenerateSlugForTranslations::getTitleForSlug($entity->getTranslations(), $locale, $this->slugSourceField));
+                $slugContent = GenerateSlugForTranslations::transliteration(
+                    GenerateSlugForTranslations::getTitleForSlug(
+                        $entity->getTranslations(),
+                        $locale,
+                        $this->slugSourceField
+                    )
+                );
 
                 if ($this->getSlug($entityRepository, $slugContent, 'slug', $entity->getId(), $locale)) {
                     $this->context->addViolation(
                         $constraint->uniqSlug,
-                        array('{{ locale }}' => $locale,
-                            '{{ slug }}' => $slugContent)
+                        [
+                            '%locale%' => $locale,
+                            '%slug%'   => $slugContent
+                        ]
                     );
                 }
 
@@ -154,8 +166,10 @@ class TranslatableValidator extends ConstraintValidator
                 if ($result !== null) {
                     $this->context->addViolation(
                         $constraint->uniqSlug,
-                        array('{{ locale }}' => $locale,
-                            '{{ slug }}' => $slugContent)
+                        [
+                            '%locale%' => $locale,
+                            '%slug%'   => $slugContent
+                        ]
                     );
                 }
 
@@ -171,6 +185,7 @@ class TranslatableValidator extends ConstraintValidator
      * @param $slugField
      * @param $id
      * @param $locale
+     *
      * @return mixed
      */
     protected function getSlug($entityRepository, $slug, $slugField, $id, $locale)
@@ -181,7 +196,7 @@ class TranslatableValidator extends ConstraintValidator
             ->andWhere('t.field = :slugField')
             ->andWhere('t.locale = :locale')
             ->andWhere('t.content = :slug')
-            ->setParameters(array('slug' => $slug, 'slugField' => $slugField, 'locale' => $locale));
+            ->setParameters(['slug' => $slug, 'slugField' => $slugField, 'locale' => $locale]);
         if ($id) {
             $qb->andWhere('e.id != :id')
                 ->setParameter('id', $id);

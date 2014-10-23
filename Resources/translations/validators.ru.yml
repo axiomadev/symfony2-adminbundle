@@ -1,0 +1,2 @@
+'Field "%transFieldName%" for "%locale%" locale should not be blank.': 'Поле "%transFieldName%" для локали "%locale%" не должно быть пустым.'
+'Slug "%slug%" for "%locale%" locale already exists.': 'Адрес в УРЛ "%slug%" для локали "%locale%" уже существует.'

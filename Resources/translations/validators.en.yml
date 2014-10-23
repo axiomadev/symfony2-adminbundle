@@ -1,0 +1,2 @@
+'Field "%transFieldName%" for "%locale%" locale should not be blank.': 'Field "%transFieldName%" for "%locale%" locale should not be blank.'
+'Slug "%slug%" for "%locale%" locale already exists.': 'Slug "%slug%" for "%locale%" locale already exists.'

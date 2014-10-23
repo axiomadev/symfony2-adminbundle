@@ -9,8 +9,8 @@ use Symfony\Component\Validator\Constraint;
  */
 class Translatable extends Constraint
 {
-    public $notNullMessage = 'Поле "{{ transFieldName }}" для локали "{{ locale }}" обязательное';
-    public $uniqSlug = '"slug" "{{ slug }}" для локали "{{ locale }}" уже существует';
+    public $notNullMessage = 'Field "%transFieldName%" for "%locale%" locale should not be blank.';
+    public $uniqSlug = 'Slug "%slug%" for "%locale%" locale already exists.';
 
     public function validatedBy()
     {

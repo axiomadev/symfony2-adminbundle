@@ -647,4 +647,9 @@ coming soon
 List of translatable labels for overriding
 -------------
 
+#### Domain "messages" (messages.en.yml)
 * admin.position.updated: 'Position updated'
+
+#### Domain "validators" (validators.en.yml)
+* 'Field "%transFieldName%" for "%locale%" locale should not be blank.': 'Field "%transFieldName%" for "%locale%" locale should not be blank.'
+* 'Slug "%slug%" for "%locale%" locale already exists.': 'Slug "%slug%" for "%locale%" locale already exists.'
