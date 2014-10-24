@@ -3,6 +3,9 @@
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" media="all" type="text/css" href="{{ asset('bundles/axiomaadmin/css/forms.css') }}"/>
+{% if form is defined %}
+    {{ form_stylesheet(form) }}
+{% endif %}
 {% endblock %}
 
 {% block javascripts %}
@@ -16,4 +19,7 @@
             })
         })(jQuery)
     </script>
+{% if form is defined %}
+    {{ form_javascript(form) }}
+{% endif %}
 {% endblock %}
