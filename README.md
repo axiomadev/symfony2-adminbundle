@@ -20,7 +20,7 @@ Contents
 Requirements
 -------------
 
-The Bundle works correctly on Symfony 2.3 and uses SonataAdminBundle 2.3.
+The Bundle works correctly on Symfony 2.3 / Symfony 2.7 and uses SonataAdminBundle 2.3.
 
 Features
 -------------
@@ -31,10 +31,6 @@ Features
     - Adds Video form type
     - Adds Tree (nested set) choice form type
     - Adds AttachModel for File Attaching to entity
-
-### old
-    - Adds Admin Dashboard with icons
-    - Adds Custom tabs behaviour in edit/create mode (WIP)
 
 Complete configuration options
 -------------
@@ -59,19 +55,29 @@ Installation
 
 ***
 
-#### 1. Create new symfony project using composer
-Run this command in console and don't forget to set correct path to empty folder instead of "path/".
-
-```bash
-composer create-project symfony/framework-standard-edition path/ "2.3.*"
-```
+#### 1. Create new [symfony project](http://symfony.com/download)
 
 #### 2. Add these lines to the block "require" of composer.json:
 
 ```yaml
-"sonata-project/user-bundle": "2.3.*@dev",
+"sonata-project/user-bundle": "dev-master#0c566644c3b16e96979410b0c06aa6ea262b143b",
 "sonata-project/datagrid-bundle": "~2.2@dev",
-"axioma/admin-bundle": "dev-symfony2.7",
+"axioma/admin-bundle": "^1.1",
+```
+
+Choose which storage engine will you use and add specific line to composer.json:
+
+
+*ORM*
+```yaml
+"sonata-project/doctrine-orm-admin-bundle": "~2.3.0",
+```
+
+*ODM*
+```yaml
+"doctrine/mongodb-odm": "1.0.*",
+"doctrine/mongodb-odm-bundle": "3.0.*",
+"sonata-project/doctrine-orm-admin-bundle": "~2.3.0",
 ```
 
 #### 3. Add "repositories" block if not exists or add line to existing:
@@ -105,15 +111,18 @@ However, you have to enable them in your AppKernel.php, and configure them manua
 If a dependency is already enabled somewhere in your AppKernel.php, you don’t need to enable it again.
 
 ```php
+// Dependencies
 new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
+new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
+new Genemu\Bundle\FormBundle\GenemuFormBundle(),
+// Sonata bundles
 new Sonata\CoreBundle\SonataCoreBundle(),
 new Sonata\BlockBundle\SonataBlockBundle(),
 new Knp\Bundle\MenuBundle\KnpMenuBundle(),
+new Sonata\IntlBundle\SonataIntlBundle(),
+// User bundle
 new FOS\UserBundle\FOSUserBundle(),
 new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'),
-new Sonata\IntlBundle\SonataIntlBundle(),
-new Stfalcon\Bundle\TinymceBundle\StfalconTinymceBundle(),
-new Genemu\Bundle\FormBundle\GenemuFormBundle(),
 ```
 
 #### 6. Add required configuration in config.yml
@@ -223,11 +232,21 @@ new Application\Sonata\UserBundle\ApplicationSonataUserBundle(),
 user_class and group_class properties.**
 
 #### 8. Enable the admin bundles in AppKernel.php
-
 ```php
-new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
 new Sonata\AdminBundle\SonataAdminBundle(),
 new Axioma\AdminBundle\AxiomaAdminBundle(),
+```
+
+For *ORM* version add this bundle before SonataAdminBundle:
+```php
+new Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle(),
+```
+
+
+For *ODM* version add these bundles before SonataAdminBundle:
+```php
+new Doctrine\Bundle\MongoDBBundle\DoctrineMongoDBBundle(),
+new Sonata\DoctrineMongoDBAdminBundle\SonataDoctrineMongoDBAdminBundle(),
 ```
 
 #### 9. Add further required configuration in config.yml
