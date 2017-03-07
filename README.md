@@ -69,10 +69,9 @@ composer create-project symfony/framework-standard-edition path/ "2.3.*"
 #### 2. Add these lines to the block "require" of composer.json:
 
 ```yaml
-"sonata-project/admin-bundle": "2.3.*@dev",
 "sonata-project/user-bundle": "2.3.*@dev",
 "sonata-project/datagrid-bundle": "~2.2@dev",
-"axioma/admin-bundle": "dev-sonata2.3",
+"axioma/admin-bundle": "dev-symfony2.7",
 ```
 
 #### 3. Add "repositories" block if not exists or add line to existing:
@@ -110,7 +109,6 @@ new Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle(),
 new Sonata\CoreBundle\SonataCoreBundle(),
 new Sonata\BlockBundle\SonataBlockBundle(),
 new Knp\Bundle\MenuBundle\KnpMenuBundle(),
-new Sonata\EasyExtendsBundle\SonataEasyExtendsBundle(),
 new FOS\UserBundle\FOSUserBundle(),
 new Sonata\UserBundle\SonataUserBundle('FOSUserBundle'),
 new Sonata\IntlBundle\SonataIntlBundle(),
@@ -239,7 +237,7 @@ Enable translator to use bundles default texts.
 
 ```yml
 framework:
-    translator:      { fallback: "%locale%" }
+    translator:      { fallbacks: ["%locale%"] }
 ```
 
 Add new form widgets to twig section
@@ -274,7 +272,6 @@ stfalcon_tinymce:
    language: %locale%
    # Custom buttons
    tinymce_buttons:
-   theme: advanced
    theme:
        # Advanced theme with almost all enabled plugins
        simple:
@@ -322,7 +319,7 @@ Add encoder for FosUserBundle
 security:
 .........
     encoders:
-        FOS\UserBundle\Model\UserInterface: sha512
+        FOS\UserBundle\Model\UserInterface: bcrypt
 ```
 
 Add ROLE_SONATA_ADMIN to the role ROLE_SUPER_ADMIN in role_hierarchy:
