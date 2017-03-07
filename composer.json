@@ -6,8 +6,8 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Valentin Karnauhov",
-            "email": "v.karnauhov@axioma.lv"
+            "name": "AXIOMA",
+            "homepage": "https://www.axiomadev.com"
         }
     ],
     "autoload": {
@@ -24,5 +24,15 @@
         "stfalcon/tinymce-bundle": "~0.3.0",
         "genemu/form-bundle": "~2.2.0"
     },
-    "target-dir": "Axioma/AdminBundle"
+    "require-dev": {
+        "symfony/phpunit-bridge": "~2.7|~3.0",
+        "phpunit/phpunit": "~4.7|~5.0"
+    },
+    "target-dir": "Axioma/AdminBundle",
+    "extra": {
+        "branch-alias": {
+            "dev-2.3": "2.3.x-dev",
+            "dev-master": "1.1.x-dev"
+        }
+    }
 }

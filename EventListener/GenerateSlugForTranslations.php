@@ -1,6 +1,7 @@
 <?php
 namespace Axioma\AdminBundle\EventListener;
 
+use Axioma\AdminBundle\Utils\StringUtils;
 use Doctrine\Common\EventSubscriber;
 use Doctrine\Common\Persistence\ObjectManager;
 use Doctrine\ORM\Event\onFlushEventArgs;
@@ -154,107 +155,16 @@ class GenerateSlugForTranslations extends SluggableListener implements EventSubs
         }
     }
 
-
     /**
-     * Transliteration rules, convert russian symbols to en
+     * Apply transliteration rules to the given string
      *
-     * @param $slugFieldContent
+     * @param string $slugFieldContent
      *
      * @return string
      */
     public static function transliteration($slugFieldContent)
     {
-
-        $slugFieldContent = mb_convert_encoding((string) $slugFieldContent, 'UTF-8', mb_list_encodings());
-
-        $options = [
-            'delimiter'     => '-',
-            'limit'         => null,
-            'lowercase'     => true,
-            'replacements'  => [],
-            'transliterate' => false,
-        ];
-
-        $char_map = [
-            // Russian
-            'А' => 'A',
-            'Б' => 'B',
-            'В' => 'V',
-            'Г' => 'G',
-            'Д' => 'D',
-            'Е' => 'E',
-            'Ё' => 'E',
-            'Ж' => 'Zh',
-            'З' => 'Z',
-            'И' => 'I',
-            'Й' => 'Y',
-            'К' => 'K',
-            'Л' => 'L',
-            'М' => 'M',
-            'Н' => 'N',
-            'О' => 'O',
-            'П' => 'P',
-            'Р' => 'R',
-            'С' => 'S',
-            'Т' => 'T',
-            'У' => 'U',
-            'Ф' => 'F',
-            'Х' => 'H',
-            'Ц' => 'C',
-            'Ч' => 'Ch',
-            'Ш' => 'Sh',
-            'Щ' => 'Sh',
-            'Ъ' => '',
-            'Ы' => 'Y',
-            'Ь' => '',
-            'Э' => 'E',
-            'Ю' => 'Yu',
-            'Я' => 'Ya',
-            'а' => 'a',
-            'б' => 'b',
-            'в' => 'v',
-            'г' => 'g',
-            'д' => 'd',
-            'е' => 'e',
-            'ё' => 'e',
-            'ж' => 'zh',
-            'з' => 'z',
-            'и' => 'i',
-            'й' => 'y',
-            'к' => 'k',
-            'л' => 'l',
-            'м' => 'm',
-            'н' => 'n',
-            'о' => 'o',
-            'п' => 'p',
-            'р' => 'r',
-            'с' => 's',
-            'т' => 't',
-            'у' => 'u',
-            'ф' => 'f',
-            'х' => 'h',
-            'ц' => 'c',
-            'ч' => 'ch',
-            'ш' => 'sh',
-            'щ' => 'sh',
-            'ъ' => '',
-            'ы' => 'y',
-            'ь' => '',
-            'э' => 'e',
-            'ю' => 'yu',
-            'я' => 'ya'
-        ];
-
-        // Transliterate characters to ASCII
-        $slugFieldContent = str_replace(array_keys($char_map), $char_map, $slugFieldContent);
-
-        // Replace non-alphanumeric characters with our delimiter
-        $slugFieldContent = preg_replace('/[^\p{L}\p{Nd}]+/u', $options['delimiter'], $slugFieldContent);
-
-        // Remove delimiter from ends
-        $slugFieldContent = trim($slugFieldContent, $options['delimiter']);
-
-        return $options['lowercase'] ? mb_strtolower($slugFieldContent, 'UTF-8') : $slugFieldContent;
+        return (string) StringUtils::slugify($slugFieldContent);
     }
 
 }
