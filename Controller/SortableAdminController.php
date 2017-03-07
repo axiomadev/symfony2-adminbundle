@@ -3,8 +3,19 @@ namespace Axioma\AdminBundle\Controller;
 
 use Sonata\AdminBundle\Controller\CRUDController;
 
+/**
+ * Class SortableAdminController
+ *
+ * @package Axioma\AdminBundle\Controller
+ */
 class SortableAdminController extends CRUDController
 {
+    /**
+     * @param string $id
+     * @param string $position
+     *
+     * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
+     */
     public function moveAction($id, $position)
     {
         $object = $this->admin->getObject($id);
@@ -16,10 +27,12 @@ class SortableAdminController extends CRUDController
         $this->admin->update($object);
 
         if ($this->isXmlHttpRequest()) {
-            return $this->renderJson(array(
-                    'result' => 'ok',
+            return $this->renderJson(
+                [
+                    'result'   => 'ok',
                     'objectId' => $this->admin->getNormalizedIdentifier($object)
-                ));
+                ]
+            );
         }
 
         $translator = $this->get('translator');
@@ -28,8 +41,17 @@ class SortableAdminController extends CRUDController
         return $this->redirect($this->getRequest()->headers->get('referer'));
     }
 
+    /**
+     * @param object $object
+     * @param string $position
+     * @param string $lastPosition
+     *
+     * @return int
+     */
     private function getPosition($object, $position, $lastPosition)
     {
+        $newPosition = $object->getPosition();
+
         switch ($position) {
             case 'up' :
                 if ($object->getPosition() > 0) {
@@ -53,24 +75,38 @@ class SortableAdminController extends CRUDController
                     $newPosition = $lastPosition;
                 }
                 break;
-
-            default: $newPosition = 0;
         }
 
         return $newPosition;
-
     }
 
+    /**
+     * @param string $entity
+     *
+     * @return int
+     */
     private function getLastPosition($entity)
     {
-        $em = $this->getDoctrine()->getManager();
-        $query = $em->createQuery('SELECT MAX(m.position) FROM '.$entity.' m');
-        $result = $query->getResult();
+        // @todo: quick dirty hack
+        if (stripos($entity, 'Document\\') !== false) {
 
-        if (array_key_exists(0, $result)) {
-            return intval($result[0][1]);
+            $dm = $this->get('doctrine_mongodb')->getManager();
+
+            return (int) $dm->getRepository($entity)
+                ->createQueryBuilder()
+                ->hydrate(false)
+                ->select('position')
+                ->sort('position', 'desc')
+                ->limit(1)
+                ->getQuery()
+                ->getSingleResult()['position'];
+
+        } else {
+
+            $em = $this->getDoctrine()->getManager();
+
+            return (int) $em->createQuery('SELECT MAX(m.id) FROM ' . $entity . ' m')
+                ->getSingleScalarResult();
         }
-
-        return 0;
     }
 }

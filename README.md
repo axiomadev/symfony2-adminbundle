@@ -571,7 +571,11 @@ protected function configureListFields(ListMapper $listMapper)
 {
     $admin = $this->getRoot();
     $query = $admin->getModelManager()->createQuery($admin->getClass(), 'o');
+    // For ORM
     $this->lastPosition = $query->select('MAX(o.position)')->getQuery()->getSingleScalarResult();
+    // For ODM
+    $this->lastPosition = $query->hydrate(false)->select('position')->sort('position', 'desc')->limit(1)
+                ->getQuery()->getSingleResult()['position'];
 .........
     $listMapper->add(
                 '_action',
