@@ -20,7 +20,7 @@ Contents
 Requirements
 -------------
 
-The Bundle works correctly on Symfony 2.3 / Symfony 2.7 and uses SonataAdminBundle 2.3.
+The Bundle works correctly on Symfony 2.3 / 2.7 / 2.8 and uses SonataAdminBundle 2.3.
 
 Features
 -------------
@@ -60,9 +60,7 @@ Installation
 #### 2. Add these lines to the block "require" of composer.json:
 
 ```yaml
-"sonata-project/user-bundle": "dev-master#0c566644c3b16e96979410b0c06aa6ea262b143b",
-"sonata-project/datagrid-bundle": "~2.2@dev",
-"axioma/admin-bundle": "^1.1",
+"axioma/admin-bundle": "~2.3.0",
 ```
 
 Choose which storage engine will you use and add specific line to composer.json:
@@ -75,9 +73,9 @@ Choose which storage engine will you use and add specific line to composer.json:
 
 *ODM*
 ```yaml
-"doctrine/mongodb-odm": "1.0.*",
-"doctrine/mongodb-odm-bundle": "3.0.*",
-"sonata-project/doctrine-orm-admin-bundle": "~2.3.0",
+"doctrine/mongodb-odm": "~1.0.0",
+"doctrine/mongodb-odm-bundle": "~3.0.0",
+"sonata-project/doctrine-mongodb-admin-bundle": "~2.3.0",
 ```
 
 #### 3. Add "repositories" block if not exists or add line to existing:
@@ -90,6 +88,8 @@ Choose which storage engine will you use and add specific line to composer.json:
     }
 ]
 ```
+
+Add `"secure-http": false` option to the "config" section of composer.json.
 
 #### 4. Run composer update
 
