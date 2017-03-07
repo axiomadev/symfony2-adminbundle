@@ -3,6 +3,8 @@ Axioma Admin Bundle
 
 The Bundle extends Sonata Admin Bundle and adds some new functions
 
+**N.B. This branch is outdated. Do not use it in new projects.**
+
 Features
 -------------
 
