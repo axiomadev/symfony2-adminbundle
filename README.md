@@ -20,7 +20,7 @@ Contents
 Requirements
 -------------
 
-The Bundle works correctly on Symfony 2.3 / Symfony 2.7 and uses SonataAdminBundle 2.3.
+This version of Bundle works correctly on Symfony 3.1 and later and uses SonataAdminBundle 3.
 
 Features
 -------------
@@ -57,23 +57,26 @@ Installation
 
 #### 1. Create new [symfony project](http://symfony.com/download)
 
+You can use AXIOMA-Core project instead of starting from scratch (currently no as it still doesn't support Symfony3).
+See [AXIOMA-Core project](http://lab.axioma.lv/symfony2/AXIOMA-Core).
+
 #### 2. Add these lines to the block "require" of composer.json:
 
 ```yaml
-"sonata-project/user-bundle": "dev-master#0c566644c3b16e96979410b0c06aa6ea262b143b",
-"sonata-project/datagrid-bundle": "~2.2@dev",
-"axioma/admin-bundle": "^1.1",
+"axioma/admin-bundle": "~3.2.0",
 ```
+
+Note that new minor versions could have some changes which need to be tested on your project before upgrade.
+You can still feel safe to update to a new patch version.
 
 Choose which storage engine will you use and add specific line to composer.json:
 
-
 *ORM*
 ```yaml
-"sonata-project/doctrine-orm-admin-bundle": "~2.3.0",
+"sonata-project/doctrine-orm-admin-bundle": "~3.0"
 ```
 
-*ODM*
+*ODM* (currently not tested)
 ```yaml
 "doctrine/mongodb-odm": "1.0.*",
 "doctrine/mongodb-odm-bundle": "3.0.*",
@@ -91,6 +94,8 @@ Choose which storage engine will you use and add specific line to composer.json:
 ]
 ```
 
+Add `"secure-http": false` option to the "config" section of composer.json.
+
 #### 4. Run composer update
 
 ```bash
@@ -100,10 +105,11 @@ composer update axioma/admin-bundle
 #### 5. Enable part of the bundles in AppKernel.php
 
 AdminBundle relies on other bundles to implement some features. These bundles needed for AxiomaAdminBundle to work:
-* GenemuFormBundle
+* ~~GenemuFormBundle~~
+* benschumi/form-bundle is temporary used instead of GenemuFormBundle
 * StfalconTinymceBundle
 * StofDoctrineExtensionsBundle
-* FOSUserBundle
+* ~~FOSUserBundle~~ TODO: FOSUserBundle is still not compatible with Symfony3. See https://github.com/FriendsOfSymfony/FOSUserBundle/issues/2455
 * SonataAdminbundle and prerequisites
 
 These bundles are automatically downloaded by composer as a dependency of AxiomaAdminBundle.
@@ -137,7 +143,9 @@ sonata_block:
         sonata.admin.block.admin_list:
             contexts:   [admin]
         sonata.user.block.menu:    # used to display the menu in profile pages
+            contexts:   [admin]
         sonata.user.block.account: # used to display menu option (login option)
+            contexts:   [admin]
         sonata.admin.block.search_result:
             contexts: [admin]
 ```
@@ -260,7 +268,7 @@ framework:
 ```
 
 Add new form widgets to twig section
-
+todo: check this 
 ```yml
 twig:
 .........
